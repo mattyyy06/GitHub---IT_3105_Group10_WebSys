@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — FurniMetrics</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .auth-page {
+            min-height: calc(100vh - 82px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: #eeeee6;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 460px;
+            background: #faf9f5;
+            border: 1px solid #e5e3da;
+            border-radius: 18px;
+            padding: 40px 35px;
+            box-shadow: 0 20px 50px rgba(41, 45, 38, 0.08);
+            animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 26px;
+        }
+
+        .auth-header h1 {
+            font-family: Georgia, serif;
+            font-size: 34px;
+            line-height: 1.15;
+            margin-bottom: 8px;
+        }
+
+        .auth-header p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .role-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #eeeee6;
+            padding: 5px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+        }
+
+        .role-btn {
+            border: none;
+            background: transparent;
+            padding: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #5d5f56;
+            border-radius: 7px;
+            transition: all 0.2s ease;
+        }
+
+        .role-btn.active {
+            background: #30382d;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(48, 56, 45, 0.18);
+        }
+
+        .auth-alert {
+            display: none;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .auth-alert.error {
+            display: block;
+            background: #fdf0ed;
+            color: #9b3b2e;
+            border: 1px solid #f2c6be;
+        }
+
+        .auth-alert.success {
+            display: block;
+            background: #edf5ee;
+            color: #2b5933;
+            border: 1px solid #bfd9c3;
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 60px;
+        }
+
+        .toggle-pass {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            font-size: 11px;
+            color: #777;
+            font-weight: 600;
+        }
+
+        .toggle-pass:hover {
+            color: #292d26;
+        }
+
+        .auth-submit {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #30382d;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 8px;
+            transition: background 0.25s ease, transform 0.2s ease;
+        }
+
+        .auth-submit:hover {
+            background: #4c5548;
+            transform: translateY(-1px);
+        }
+
+        .auth-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .auth-footer button {
+            border: none;
+            background: none;
+            color: #30382d;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .demo-hint {
+            margin-top: 18px;
+            padding: 12px 14px;
+            background: #eeeee6;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #5d5f56;
+            line-height: 1.7;
+        }
+
+        .fill-demo-btn {
+            border: none;
+            background: #e2e0d6;
+            color: #292d26;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 5px;
+            margin-left: 6px;
+        }
+
+        .fill-demo-btn:hover {
+            background: #d5d3c8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">FurniMetrics<span>.</span></a>
+            <ul class="nav-links" style="display:flex;">
+                <li><a href="index.html">← Back to Store</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="auth-page">
+        <div class="auth-card">
+
+            <div class="auth-header">
+                <p class="small-title" id="authSubtitle">CUSTOMER PORTAL</p>
+                <h1 id="authTitle">Welcome <em>back.</em></h1>
+                <p id="authDesc">Sign in to track your orders and saved furniture.</p>
+            </div>
+
+            <div class="role-switch" id="roleSwitch">
+                <button type="button" class="role-btn active" data-role="user" onclick="setRole('user')">
+                    Customer
+                </button>
+                <button type="button" class="role-btn" data-role="admin" onclick="setRole('admin')">
+                    Admin
+                </button>
+            </div>
+
+            <div id="authAlert" class="auth-alert" role="alert"></div>
+
+            <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                <div class="form-group" id="nameGroup" style="display: none;">
+                    <label for="authName">Full Name</label>
+                    <input type="text" id="authName" placeholder="Juan Dela Cruz" autocomplete="name">
+                </div>
+
+                <div class="form-group">
+                    <label for="authEmail">Email Address</label>
+                    <input type="email" id="authEmail" placeholder="you@example.com" autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="authPassword">Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="authPassword" placeholder="Enter your password" autocomplete="current-password" required>
+                        <button type="button" class="toggle-pass" id="togglePassBtn" onclick="togglePassword()">SHOW</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-submit" id="authSubmitBtn">
+                    Sign In as Customer →
+                </button>
+            </form>
+
+            <div class="auth-footer" id="authSwitchFooter">
+                Don't have an account?
+                <button type="button" onclick="toggleAuthMode()">Create Account</button>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

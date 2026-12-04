@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FurniMetrics — Smarter Furniture. Better Spaces.</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- =========================================================
+         HEADER / NAVIGATION
+         ========================================================= -->
+    <header>
+        <nav class="navbar">
+
+            <a href="#home" class="logo">FurniMetrics.</a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" onclick="closeMobileMenu()">Home</a></li>
+                <li><a href="#shop" onclick="closeMobileMenu()">Shop</a></li>
+                <li><a href="#rooms" onclick="closeMobileMenu()">Rooms</a></li>
+                <li><a href="#about" onclick="closeMobileMenu()">About</a></li>
+                <li><a href="#contact" onclick="closeMobileMenu()">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button type="button" onclick="toggleSearch()" class="icon-btn" aria-label="Search products">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+
+                <button type="button" onclick="toggleWishlist()" class="icon-btn" aria-label="View wishlist">
+                    ♡ <span id="wishlistCount">0</span>
+                </button>
+
+                <button type="button" onclick="toggleCart()" class="icon-btn" aria-label="View shopping cart">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span id="cartCount">0</span>
+                </button>
+
+                <button type="button" onclick="toggleOrderHistory()" class="icon-btn" aria-label="View order history">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <button type="button" class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation menu">
+                &#9776;
+            </button>
+
+        </nav>
+    </header>
+
+    <!-- =========================================================
+         SEARCH BAR
+         ========================================================= -->
+    <div class="search-area" id="search-Area">
+        <div class="search-box">
+            <span class="search-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </span>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search furniture, rooms, or categories..."
+                aria-label="Search furniture, rooms, or categories"
+                oninput="searchProducts()">
+
+            <button type="button" onclick="clearSearch()" class="clear-search" id="clearSearch" aria-label="Clear search">
+                ✕
+            </button>
+        </div>
+
+        <p id="searchResults" class="search-results"></p>
+    </div>
+
+    <!-- =========================================================
+         HERO SECTION
+         ========================================================= -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="small-title">SMARTER FURNITURE. BETTER SPACES.</p>
+            <h1>Furniture made<br>for <em>living.</em></h1>
+            <p class="hero-text">
+                Discover furniture designed to bring comfort, style, and functionality
+                into every space. FurniMetrics makes it easier to find pieces that match
+                your lifestyle and your home.
+            </p>
+            <a href="#shop" class="btn">Shop Collection →</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="furnipics/Why Humidity Matters.jpg" alt="Modern living room" width="1200" height="800">
+            <div class="hero-label">
+                <span>01 / 04</span>
+                <strong>Spaces to slow down.</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SHOP BY ROOM
+         ========================================================= -->
+    <section class="rooms" id="rooms">
+        <div class="section-heading">
+            <div>
+                <p class="small-title">SHOP BY ROOM</p>
+                <h2>Find furniture for<br>every <em>space.</em></h2>
+            </div>
+        </div>
+
+        <div class="room-grid">
+            <div class="room-card" onclick="filterByRoom('living', this)">
+                <img src="furnipics/ambo-ampeng-KEGGJPKxcSc-unsplash.jpg" alt="Living room" loading="lazy">
+                <div class="room-overlay">
+                    <h3>Living Room</h3>
+                    <span>Explore →</span>
+                </div>
+            </div>
+
+            <div class="room-card" onclick="filterByRoom('dining', this)">
+                <img src="furnipics/Dining & Kitchen.jpg" alt="Dining room" loading="lazy">
+                <div class="room-overlay">
+                    <h3>Dining &amp; Kitchen</h3>
+                    <span>Explore →</span>
+                </div>
+            </div>
+
+            <div class="room-card" onclick="filterByRoom('bedroom', this)">
+                <img src="furnipics/Bedroom.jpg" alt="Bedroom" loading="lazy">
+                <div class="room-overlay">
+                    <h3>Bedroom</h3>
+                    <span>Explore →</span>
+                </div>
+            </div>
+
+            <div class="room-card" onclick="filterByRoom('office', this)">
+                <img src="furnipics/nastuh-abootalebi-eHD8Y1Znfpk-unsplash.jpg" alt="Office" loading="lazy">
+                <div class="room-overlay">
+                    <h3>Office</h3>
+                    <span>Explore →</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SHOP / PRODUCT COLLECTION
+         ========================================================= -->
+    <section class="shop" id="shop">
+        <div class="section-heading">
+            <div>
+                <p class="small-title">THE FURNIMETRICS COLLECTION</p>
+                <h2>Shop our <em>favorites.</em></h2>
+            </div>
+            <p class="description">
+                Thoughtfully selected pieces for comfortable everyday living.
+            </p>
+        </div>
+
+        <div class="shop-controls">
+            <div class="room-filter-buttons">
+                <button type="button" class="room-filter active" data-room="all" onclick="filterByRoom('all')">All Rooms</button>
+                <button type="button" class="room-filter" data-room="living" onclick="filterByRoom('living')">Living Room</button>
+                <button type="button" class="room-filter" data-room="dining" onclick="filterByRoom('dining')">Dining &amp; Kitchen</button>
+                <button type="button" class="room-filter" data-room="bedroom" onclick="filterByRoom('bedroom')">Bedroom</button>
+                <button type="button" class="room-filter" data-room="office" onclick="filterByRoom('office')">Office</button>
+                <button type="button" class="room-filter" data-room="sale" onclick="filterByRoom('sale')">On Sale</button>
+            </div>
+
+            <select id="sortProducts" aria-label="Sort products" onchange="sortProducts()">
+                <option value="default">Sort by</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="name">Name</option>
+            </select>
+        </div>
+
+        <p id="roomResults" class="room-results">Showing all furniture items</p>
+
+        <div class="product-grid" id="productGrid">
+
+            <!-- LIVING ROOM -->
+            <div class="product-card"
+                data-category="sofa living best"
+                data-price="18900"
+                data-name="Milo Lounge Sofa"
+                data-description="A comfortable modern sofa perfect for relaxing in your living room.">
+                <div class="product-image">
+                    <img src="furnipics/phillip-goldsberry-fZuleEfeA1Q-unsplash.jpg" alt="Milo Lounge Sofa" width="800" height="600" loading="lazy">
+                    <span class="badge">BEST SELLER</span>
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Milo Lounge Sofa</h3>
+                        <p>Soft woven fabric</p>
+                    </div>
+                    <strong>₱18,900</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-category="sofa living sale"
+                data-price="18900"
+                data-name="Harper Two-Seater"
+                data-description="A compact two-seater sofa with textured upholstery, ideal for apartments and smaller living spaces.">
+                <div class="product-image">
+                    <img src="furnipics/costa-live-wl8PoL2RKpM-unsplash.jpg" alt="Harper Two-Seater" width="800" height="600" loading="lazy">
+                    <span class="badge sale">SALE</span>
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Harper Two-Seater</h3>
+                        <p>Textured upholstery · Light Grey</p>
+                    </div>
+                    <strong>₱18,900</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-category="table living new"
+                data-price="14999"
+                data-name="Walnut Slab Coffee Table"
+                data-description="Chunky rectangular coffee table in a dark brown wood finish. The sides drop straight down as solid slab legs, which gives it a wide, sturdy look.">
+                <div class="product-image">
+                    <img src="furnipics/Walnut Slab Coffee Table.jpg" alt="Walnut Slab Coffee Table" width="800" height="600" loading="lazy">
+                    <span class="badge new">NEW</span>
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Walnut Slab Coffee Table</h3>
+                        <p>Dark wood · Rectangular</p>
+                    </div>
+                    <strong>₱14,999</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-category="table living"
+                data-price="6999"
+                data-name="Oval Walnut Coffee Table"
+                data-description="Mid-century-style coffee table with a rounded oval top that shows the wood grain. It stands on slim tapered legs.">
+                <div class="product-image">
+                    <img src="furnipics/Oval Walnut Coffee Table.jpg" alt="Oval Walnut Coffee Table" width="800" height="600" loading="lazy">
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Oval Walnut Coffee Table</h3>
+                        <p>Dark wood · Oval top</p>
+                    </div>
+                    <strong>₱6,999</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-category="shelf living"
+                data-price="7600"
+                data-name="Zigzag Walnut Wall Shelf"
+                data-description="Wall-mounted walnut-finish shelving unit with staggered open compartments for books, plants and decor.">
+                <div class="product-image">
+                    <img src="furnipics/Zigzag Walnut Wall Shelf.jpg" alt="Zigzag Walnut Wall Shelf" width="800" height="600" loading="lazy">
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Zigzag Walnut Wall Shelf</h3>
+                        <p>Walnut finish · Wall-mounted</p>
+                    </div>
+                    <strong>₱7,600</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-category="tv wall living"
+                data-price="55700"
+                data-name="Walnut TV Wall Unit"
+                data-description="Full-wall walnut-finish entertainment unit with a TV bench, drawers, cabinets and open display shelves on both sides.">
+                <div class="product-image">
+                    <img src="furnipics/Walnut TV Wall Unit.jpg" alt="Walnut TV Wall Unit" width="800" height="600" loading="lazy">
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Walnut TV Wall Unit</h3>
+                        <p>Walnut finish · TV storage</p>
+                    </div>
+                    <strong>₱55,700</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <!-- DINING & KITCHEN -->
+            <div class="product-card"
+                data-category="chair dining new"
+                data-price="1785"
+                data-name="Yoona Round Wooden Dining Stool"
+                data-description="A simple wooden dining chair with a comfortable seat and natural finish.">
+                <div class="product-image">
+                    <img src="furnipics/Yoona Round Wooden Dining Stool.jpg" alt="Yoona Round Wooden Dining Stool" width="800" height="600" loading="lazy">
+                    <span class="badge new">NEW</span>
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Yoona Round Wooden Dining Stool</h3>
+                        <p>Round seat · Natural wood</p>
+                    </div>
+                    <strong>₱1,785</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-category="dining table sale"
+                data-price="30500"
+                data-name="Walden Dining Set"
+                data-description="A warm wooden dining set designed for family meals, gatherings, and everyday dining.">
+                <div class="product-image">
+                    <img src="furnipics/costa-live-h_BP6DlGOvo-unsplash.jpg" alt="Walden Dining Set" width="800" height="600" loading="lazy">
+                    <span class="badge sale">SALE</span>
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Walden Dining Set</h3>
+                        <p>Solid wood · Warm Teak</p>
+                    </div>
+                    <strong>₱30,500</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-category="dining table"
+                data-price="38000"
+                data-name="Extendable Walnut Dining Table"
+                data-description="A walnut-finish oval table with a pull-out extension leaf that seats 4 to 6. The opening reveals built-in storage for plates and cutlery, and the solid pedestal legs keep it stable.">
+                <div class="product-image">
+                    <img src="furnipics/Extendable Walnut Dining Table.jpg" alt="Extendable Walnut Dining Table" width="800" height="600" loading="lazy">
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Extendable Walnut Dining Table</h3>
+                        <p>Extendable · Walnut finish · Hidden storage</p>
+                    </div>
+                    <strong>₱38,000</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-category="dining chairs"
+                data-price="18000"
+                data-name="Upholstered Dining Chair Set of 4"
+                data-description="Mid-century style chairs with padded gray fabric seats and curved backrests. The dark wood legs flare slightly, and the set suits compact dining spaces.">
+                <div class="product-image">
+                    <img src="furnipics/Upholstered Dining Chair Set of 4.jpg" alt="Upholstered Dining Chair Set of 4" width="800" height="600" loading="lazy">
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Upholstered Dining Chair Set of 4</h3>
+                        <p>Set of 4 · Gray fabric · Dark wood legs</p>
+                    </div>
+                    <strong>₱18,000</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-category="dining tables"
+                data-price="28000"
+                data-name="Round Walnut Pedestal Dining Table"
+                data-description="A round table with a smooth walnut top on a solid cylindrical pedestal base. It seats 4 and leaves plenty of legroom, which makes conversation at the table easy.">
+                <div class="product-image">
+                    <img src="furnipics/Round Walnut Pedestal Dining Table.jpg" alt="Round Walnut Pedestal Dining Table" width="800" height="600" loading="lazy">
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Round Walnut Pedestal Dining Table</h3>
+                        <p>Round top · Pedestal base · Walnut finish</p>
+                    </div>
+                    <strong>₱28,000</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-category="bar counter dining"
+                data-price="6500"
+                data-name="Bouclé Counter Stool"
+                data-description="A counter-height stool with a cushioned cream bouclé seat and a curved backrest. The solid wood frame has a footrest bar for comfort, and it fits kitchen islands and breakfast bars.">
+                <div class="product-image">
+                    <img src="furnipics/Bouclé Counter Stool.jpg" alt="Bouclé Counter Stool" width="800" height="600" loading="lazy">
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Bouclé Counter Stool</h3>
+                        <p>Bouclé seat · Footrest · Natural wood</p>
+                    </div>
+                    <strong>₱6,500</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <!-- BEDROOM -->
+            <div class="product-card"
+                data-category="bedroom bed new"
+                data-price="32000"
+                data-name="Upholstered Platform Bed"
+                data-description="A low-profile bed frame with a padded fabric headboard and sturdy slatted support, so no box spring is needed. It gives the room a clean, calm look.">
+                <div class="product-image">
+                    <img src="furnipics/Upholstered Platform Bed.jpg" alt="Upholstered Platform Bed" width="800" height="600" loading="lazy">
+                    <span class="badge new">NEW</span>
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Upholstered Platform Bed (Queen)</h3>
+                        <p>Queen size · Fabric headboard · Slatted base</p>
+                    </div>
+                    <strong>₱32,000</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-category="bedroom table drawer"
+                data-price="6500"
+                data-name="Wooden Bedside Table with Drawer"
+                data-description="A compact bedside table with one drawer and an open shelf for books, chargers and a lamp. Its tapered legs match most bed frames.">
+                <div class="product-image">
+                    <img src="furnipics/Wooden Bedside Table with Drawer.jpg" alt="Wooden Bedside Table with Drawer" width="800" height="600" loading="lazy">
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Wooden Bedside Table with Drawer</h3>
+                        <p>1 drawer · Open shelf · Natural wood</p>
+                    </div>
+                    <strong>₱6,500</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-category="bedroom wardrobe mirror"
+                data-price="28000"
+                data-name="3-Door Wardrobe with Mirror"
+                data-description="A tall wardrobe with a hanging rail, internal shelves and a full-length mirror on one door. It keeps clothes organized and works as a dressing mirror too.">
+                <div class="product-image">
+                    <img src="furnipics/3-Door Wardrobe with Mirror.jpg" alt="3-Door Wardrobe with Mirror" width="800" height="600" loading="lazy">
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>3-Door Wardrobe with Mirror</h3>
+                        <p>3 doors · Mirror panel · Hanging rail + shelves</p>
+                    </div>
+                    <strong>₱28,000</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-category="bedroom chest of drawer"
+                data-price="18500"
+                data-name="5-Drawer Chest of Drawers"
+                data-description="A wide dresser with five deep drawers on smooth runners. The top surface holds a lamp, decor or a tray for daily essentials.">
+                <div class="product-image">
+                    <img src="furnipics/5-Drawer Chest of Drawers.jpg" alt="5-Drawer Chest of Drawers" width="800" height="600" loading="lazy">
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>5-Drawer Chest of Drawers</h3>
+                        <p>5 drawers · Soft-close · Wood finish</p>
+                    </div>
+                    <strong>₱18,500</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-category="bedroom dressing table"
+                data-price="14000"
+                data-name="Dressing Table with Stool"
+                data-description="A compact vanity with a tabletop mirror, a small drawer for makeup and accessories, and a matching padded stool. It also works as a small workspace.">
+                <div class="product-image">
+                    <img src="furnipics/Dressing Table with Stool.jpg" alt="Dressing Table with Stool" width="800" height="600" loading="lazy">
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Dressing Table with Stool</h3>
+                        <p>With mirror · 1 drawer · Padded stool included</p>
+                    </div>
+                    <strong>₱14,000</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-category="bedroom storage"
+                data-price="9000"
+                data-name="End-of-Bed Storage Bench"
+                data-description="An upholstered bench with a lift-up seat and hidden storage for blankets, extra pillows or shoes. It also gives you a place to sit while dressing.">
+                <div class="product-image">
+                    <img src="furnipics/End-of-Bed Storage Bench.jpg" alt="End-of-Bed Storage Bench" width="800" height="600" loading="lazy">
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>End-of-Bed Storage Bench</h3>
+                        <p>Lift-up storage · Cushioned seat · Fabric upholstery</p>
+                    </div>
+                    <strong>₱9,000</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <!-- OFFICE -->
+            <div class="product-card"
+                data-category="office standing desk"
+                data-price="24000"
+                data-name="Height-Adjustable Standing Desk"
+                data-description="An electric sit-stand desk with a sturdy steel frame and a spacious tabletop. Memory presets let you switch positions quickly, and a cable tray keeps wires tidy.">
+                <div class="product-image">
+                    <img src="furnipics/Height-Adjustable Standing Desk.jpg" alt="Height-Adjustable Standing Desk" width="800" height="600" loading="lazy">
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Height-Adjustable Standing Desk</h3>
+                        <p>Electric height adjust · 140 cm top · Memory presets</p>
+                    </div>
+                    <strong>₱24,000</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-category="office chair"
+                data-price="12500"
+                data-name="Ergonomic Mesh Office Chair"
+                data-description="A breathable mesh-back chair with lumbar support, adjustable armrests and a tilt mechanism. It stays comfortable through long work hours.">
+                <div class="product-image">
+                    <img src="furnipics/Ergonomic Mesh Office Chair.jpg" alt="Ergonomic Mesh Office Chair" width="800" height="600" loading="lazy">
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Ergonomic Mesh Office Chair</h3>
+                        <p>Mesh back · Lumbar support · Adjustable arms</p>
+                    </div>
+                    <strong>₱12,500</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-category="office bookshelf"
+                data-price="8500"
+                data-name="5-Tier Open Bookshelf"
+                data-description="A tall open shelf with a wood-and-metal frame for books, files and decor. The open design keeps the room feeling airy.">
+                <div class="product-image">
+                    <img src="furnipics/5-Tier Open Bookshelf.jpg" alt="5-Tier Open Bookshelf" width="800" height="600" loading="lazy">
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>5-Tier Open Bookshelf</h3>
+                        <p>5 tiers · Metal frame · Wood shelves</p>
+                    </div>
+                    <strong>₱8,500</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-category="office drawer cabinet"
+                data-price="7000"
+                data-name="3-Drawer Mobile Filing Cabinet"
+                data-description="A rolling cabinet with three lockable drawers sized for A4 and legal documents. It slides under the desk and can also serve as a seat or side table.">
+                <div class="product-image">
+                    <img src="furnipics/3-Drawer Mobile Filing Cabinet.jpg" alt="3-Drawer Mobile Filing Cabinet" width="800" height="600" loading="lazy">
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>3-Drawer Mobile Filing Cabinet</h3>
+                        <p>3 drawers · Lockable · Wheeled base</p>
+                    </div>
+                    <strong>₱7,000</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-category="office table"
+                data-price="45000"
+                data-name="Oval Conference Table (8-seater)"
+                data-description="A large table with a durable laminate top and a built-in cable management port. It seats up to eight and suits meetings, workshops or shared work.">
+                <div class="product-image">
+                    <img src="furnipics/Oval Conference Table (8-seater).jpg" alt="Oval Conference Table (8-seater)" width="800" height="600" loading="lazy">
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Oval Conference Table (8-seater)</h3>
+                        <p>Seats 8 · Cable port · Laminate top</p>
+                    </div>
+                    <strong>₱45,000</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-category="office chair"
+                data-price="11000"
+                data-name="Fabric Lounge Chair"
+                data-description="A cushioned accent chair with a curved back and wooden legs for a waiting area, reading corner or informal meetings. It adds warmth to a work space.">
+                <div class="product-image">
+                    <img src="furnipics/Fabric Lounge Chair.jpg" alt="Fabric Lounge Chair" width="800" height="600" loading="lazy">
+                    <button type="button" class="heart js-wishlist-btn" aria-label="Add to wishlist">♡</button>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Fabric Lounge Chair</h3>
+                        <p>Cushioned seat · Curved back · Wood legs</p>
+                    </div>
+                    <strong>₱11,000</strong>
+                </div>
+                <button type="button" class="add-btn js-add-cart-btn">Add to Cart</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PROMO BANNER
+         ========================================================= -->
+    <section class="promo">
+        <div>
+            <p>FURNIMETRICS SPECIAL</p>
+            <h2>Make room for<br>something <em>beautiful.</em></h2>
+            <p>Enjoy special offers on selected furniture pieces.</p>
+            <button type="button" class="light-btn" style="border:none;" onclick="filterByRoom('sale')">Shop Sale →</button>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT
+         ========================================================= -->
+    <section class="about" id="about">
+        <div class="about-image">
+            <img src="furnipics/frames-for-your-heart-2d4lAQAlbDA-unsplash.jpg" alt="Modern home interior" width="1000" height="750" loading="lazy">
+        </div>
+
+        <div class="about-content">
+            <p class="small-title">DESIGNED FOR THE WAY YOU LIVE.</p>
+            <h2>Less clutter.<br><em>More living.</em></h2>
+            <p>
+                At FurniMetrics, we believe great furniture should be more than something
+                that fills a room. It should be comfortable, functional, durable, and
+                reflect the way you live.
+            </p>
+            <p>
+                We bring together thoughtful designs, practical details, and timeless
+                styles to help you create a space that feels truly yours.
+            </p>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACT
+         ========================================================= -->
+    <section class="contact" id="contact">
+        <p class="small-title">LET'S MAKE ROOM FOR GOOD THINGS</p>
+        <h2>Your space.<br>Your style. <em>Your FurniMetrics.</em></h2>
+        <p>
+            Have questions about our furniture or need help
+            finding the right piece? We're here to help.
+        </p>
+        <a href="mailto:hello@furnimetrics.com" class="btn">Contact Us →</a>
+    </section>
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <a href="#home" class="logo footer-logo">FURNIMETRICS<span>.</span></a>
+                <p>Furniture for slower mornings and fuller lives.</p>
+            </div>
+
+            <div>
+                <h4>Explore</h4>
+                <a href="#shop">Shop</a>
+                <a href="#rooms">Rooms</a>
+                <a href="#about">About</a>
+            </div>
+
+            <div>
+                <h4>Customer Care</h4>
+                <a href="#faqs" onclick="event.preventDefault(); openCareModal('faqs');">FAQs</a>
+                <a href="#shipping" onclick="event.preventDefault(); openCareModal('shipping');">Shipping</a>
+                <a href="#returns" onclick="event.preventDefault(); openCareModal('returns');">Returns</a>
+            </div>
+        </div>
+
+        <div class="copyright">
+            © 2026 FurniMetrics Furniture · All Rights Reserved
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         CUSTOMER CARE INFO OVERLAY
+         ========================================================= -->
+    <div class="overlay" id="careOverlay">
+        <div class="wishlist-box" style="max-width:560px;">
+            <div class="wishlist-header">
+                <div>
+                    <p class="small-title">CUSTOMER CARE</p>
+                    <h2 id="careTitle">Information</h2>
+                </div>
+                <button type="button" onclick="closeCareModal()" aria-label="Close customer care info">✕</button>
+            </div>
+            <div id="careBody" style="color:#555; font-size:14px; line-height:1.8;"></div>
+        </div>
+    </div>
+    <!-- =========================================================
+         WISHLIST PANEL
+         ========================================================= -->
+    <div class="overlay" id="wishlistOverlay">
+        <div class="wishlist-box">
+            <div class="wishlist-header">
+                <div>
+                    <p class="small-title">YOUR FAVORITES</p>
+                    <h2>My Wishlist</h2>
+                </div>
+                <button type="button" onclick="toggleWishlist()" aria-label="Close wishlist">✕</button>
+            </div>
+
+            <div id="wishlistItems"></div>
+
+            <div id="emptyWishlist" class="empty-wishlist">
+                <div class="empty-heart">♡</div>
+                <h3>Your wishlist is empty</h3>
+                <p>Save your favorite furniture pieces here and come back to them anytime.</p>
+                <button type="button" onclick="toggleWishlist(); document.getElementById('shop').scrollIntoView({behavior:'smooth'});" class="btn">
+                    Explore Furniture →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         PRODUCT DETAILS OVERLAY
+         ========================================================= -->
+    <div class="overlay" id="productDetailsOverlay">
+        <div class="product-details-box">
+            <button type="button" class="close-details" onclick="closeProductDetails()" aria-label="Close details">×</button>
+            <div class="product-details-content">
+                <div class="product-details-image">
+                    <img id="detailImage" src="" alt="Product Image">
+                </div>
+
+                <div class="product-details-info">
+                    <p class="detail-category" id="detailCategory"></p>
+                    <h2 id="detailName"></h2>
+                    <p class="detail-price" id="detailPrice"></p>
+                    <p class="detail-description" id="detailDescription"></p>
+
+                    <div class="detail-actions">
+                        <button type="button" class="add-cart-detail" id="detailCartButton">Add to Cart</button>
+                        <button type="button" class="add-wishlist-detail" id="detailWishlistButton">♡ Wishlist</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         CART PANEL
+         ========================================================= -->
+    <div class="overlay" id="cartOverlay">
+        <div class="cart-box">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button type="button" onclick="toggleCart()" aria-label="Close cart">✕</button>
+            </div>
+
+            <div id="cartItems"></div>
+
+            <div class="cart-total">
+                <span>Subtotal</span>
+                <strong>₱<span id="cartTotal">0</span></strong>
+            </div>
+
+            <button type="button" class="checkout-btn" onclick="checkout()">
+                Continue to Checkout →
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         CHECKOUT OVERLAY
+         ========================================================= -->
+    <div class="overlay" id="checkoutOverlay">
+        <div class="checkout-box">
+            <div class="checkout-header">
+                <div>
+                    <p class="small-title">FURNIMETRICS CHECKOUT</p>
+                    <h2>Complete Your Order</h2>
+                </div>
+                <button type="button" onclick="closeCheckout()" aria-label="Close checkout">✕</button>
+            </div>
+
+            <form class="checkout-content" id="checkoutForm" onsubmit="event.preventDefault(); placeOrder();">
+
+                <div class="checkout-form">
+                    <h3>Customer Information</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customerName">Full Name</label>
+                            <input type="text" id="customerName" placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerEmail">Email</label>
+                            <input type="email" id="customerEmail" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerPhone">Contact Number</label>
+                        <input type="tel" id="customerPhone" placeholder="09XXXXXXXXX" required>
+                    </div>
+
+                    <h3>Delivery Address</h3>
+
+                    <div class="form-group">
+                        <label for="customerAddress">Complete Address</label>
+                        <textarea id="customerAddress" rows="4" placeholder="House/Unit No., Street, Barangay, City, Province" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customerCity">City</label>
+                            <input type="text" id="customerCity" placeholder="Enter city" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerZip">ZIP Code</label>
+                            <input type="text" id="customerZip" placeholder="ZIP Code" required>
+                        </div>
+                    </div>
+
+                    <h3>Payment Method</h3>
+
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="Cash on Delivery" checked>
+                            <span>
+                                <strong>Cash on Delivery</strong>
+                                <small>Pay when your furniture arrives.</small>
+                            </span>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="GCash">
+                            <span>
+                                <strong>GCash</strong>
+                                <small>Pay using your GCash account.</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="order-summary">
+                    <h3>Order Summary</h3>
+                    <div id="checkoutItems"></div>
+
+                    <div class="summary-line">
+                        <span>Subtotal</span>
+                        <strong>₱<span id="checkoutSubtotal">0</span></strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Shipping Fee</span>
+                        <strong>₱<span id="checkoutShipping">500</span></strong>
+                    </div>
+
+                    <hr>
+
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <strong>₱<span id="checkoutTotal">0</span></strong>
+                    </div>
+
+                    <button type="submit" class="place-order-btn">
+                        Place Order →
+                    </button>
+
+                    <button type="button" class="back-cart-btn" onclick="closeCheckout(); toggleCart();">
+                        ← Back to Cart
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         ORDER HISTORY
+         ========================================================= -->
+    <div class="overlay" id="orderHistoryOverlay">
+        <div class="order-history-box">
+            <div class="order-history-header">
+                <div>
+                    <p class="small-title">YOUR ORDERS</p>
+                    <h2>Order History</h2>
+                </div>
+                <button type="button" onclick="toggleOrderHistory()" aria-label="Close order history">✕</button>
+            </div>
+
+            <div id="orderHistoryItems"></div>
+
+            <div id="emptyOrderHistory" class="empty-order-history">
+                <div class="empty-order-icon">📦</div>
+                <h3>No orders yet</h3>
+                <p>Your completed orders will appear here.</p>
+                <button type="button" onclick="toggleOrderHistory(); document.getElementById('shop').scrollIntoView({behavior:'smooth'});" class="btn">
+                    Start Shopping →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "USR-ADMIN",
+    "name": "Store Admin",
+    "email": "admin@furnimetrics.com",
+    "password": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+    "role": "admin",
+    "createdAt": "2026-12-03T17:24:52.777Z"
+  },
+  {
+    "id": "USR-750285",
+    "name": "Ashley Quinones",
+    "email": "ashley@gmail.com",
+    "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+    "role": "user",
+    "createdAt": "2026-12-04T02:35:50.286Z"
+  },
+  {
+    "id": "USR-675361",
+    "name": "Matt Ervin",
+    "email": "matty@gmail.com",
+    "password": "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f",
+    "role": "user",
+    "createdAt": "2026-12-04T05:21:15.361Z"
+  },
+  {
+    "id": "USR-862928",
+    "name": "Cyrill Arbloleda",
+    "email": "cyrill.arboleda33@gmail.com",
+    "password": "a5223c45d200ee6c230e9f0bac4a35638b5acc2ca50eb59dcaf9c47eab36392b",
+    "role": "user",
+    "createdAt": "2026-12-04T05:41:02.928Z"
+  },
+  {
+    "id": "USR-DEMO",
+    "name": "Juan Dela Cruz",
+    "email": "customer@furnimetrics.com",
+    "password": "b041c0aeb35bb0fa4aa668ca5a920b590196fdaf9a00eb852c9b7f4d123cc6d6",
+    "role": "user",
+    "createdAt": "2026-12-04T06:00:14.526Z"
+  }
+]
