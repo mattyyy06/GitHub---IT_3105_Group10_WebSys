@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — FurniMetrics</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <style>
+        .dash-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 36px 30px 80px;
+        }
+
+        .dash-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .dash-top h1 {
+            font-family: Georgia, serif;
+            font-size: 38px;
+        }
+
+        .mode-pill {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            background: #eeeee6;
+            color: #5d5f56;
+        }
+
+        /* ================= ADMIN SUB-NAVIGATION ================= */
+        .admin-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            border: 1px solid #e5e3da;
+            border-radius: 14px;
+            padding: 8px;
+            margin-bottom: 28px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .admin-nav-btn {
+            border: none;
+            background: transparent;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #5d5f56;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .admin-nav-btn:hover {
+            background: #faf9f5;
+            color: #292d26;
+        }
+
+        .admin-nav-btn.active {
+            background: #30382d;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(48, 56, 45, 0.16);
+        }
+
+        .nav-count-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        .admin-nav-btn.active .nav-count-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+        }
+
+        .admin-section {
+            display: none;
+            animation: fadeSection 0.22s ease;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        @keyframes fadeSection {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= METRICS & CARDS ================= */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .metric-card {
+            background: #ffffff;
+            border: 1px solid #e5e3da;
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .metric-card span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #77796d;
+            font-weight: 700;
+        }
+
+        .metric-card strong {
+            display: block;
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-top: 8px;
+            color: #292d26;
+        }
+
+        .panel-card {
+            background: #ffffff;
+            border: 1px solid #e5e3da;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 28px;
+            overflow-x: auto;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .panel-header h2 {
+            font-family: Georgia, serif;
+            font-size: 24px;
+        }
+
+        .quick-links-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .quick-link-card {
+            background: #ffffff;
+            border: 1px solid #e5e3da;
+            border-radius: 14px;
+            padding: 22px;
+            text-align: left;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .quick-link-card:hover {
+            transform: translateY(-2px);
+            border-color: #30382d;
+        }
+
+        .quick-link-card h3 {
+            font-family: Georgia, serif;
+            font-size: 19px;
+            margin-bottom: 6px;
+            color: #292d26;
+        }
+
+        .quick-link-card p {
+            font-size: 13px;
+            color: #77796d;
+            line-height: 1.5;
+        }
+
+        /* ================= ANALYTICS CHARTS ================= */
+        .analytics-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .metric-toggle {
+            display: inline-flex;
+            background: #eeeee6;
+            padding: 4px;
+            border-radius: 8px;
+        }
+
+        .metric-toggle button {
+            border: none;
+            background: transparent;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #5d5f56;
+            transition: all 0.2s ease;
+        }
+
+        .metric-toggle button.active {
+            background: #30382d;
+            color: #ffffff;
+        }
+
+        .analytics-select {
+            padding: 7px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 12px;
+            background: #faf9f5;
+            font-weight: 600;
+            color: #292d26;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .chart-box {
+            background: #faf9f5;
+            border: 1px solid #eeeee6;
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 12px;
+            gap: 8px;
+        }
+
+        .chart-box-header h3 {
+            font-family: Georgia, serif;
+            font-size: 17px;
+            color: #292d26;
+        }
+
+        .chart-box-header small {
+            font-size: 11px;
+            color: #77796d;
+        }
+
+        .chart-canvas-wrap {
+            position: relative;
+            height: 270px;
+            width: 100%;
+        }
+
+        .chart-canvas-wrap.tall {
+            height: 310px;
+        }
+
+        .insight-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .insight-item {
+            background: #faf9f5;
+            border: 1px solid #eeeee6;
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+
+        .insight-item span {
+            display: block;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #77796d;
+            font-weight: 700;
+        }
+
+        .insight-item strong {
+            display: block;
+            font-size: 15px;
+            color: #292d26;
+            margin-top: 4px;
+        }
+
+        /* ================= TABLES & INVENTORY ================= */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 14px 12px;
+            border-bottom: 1px solid #eeeee6;
+            vertical-align: middle;
+        }
+
+        th {
+            color: #77796d;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-cell-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: flex-start;
+            text-align: left;
+        }
+
+        .status-select {
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            background: #faf9f5;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .add-product-panel {
+            background: #faf9f5;
+            border: 1px solid #eeeee6;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 22px;
+        }
+
+        .add-grid-top {
+            display: grid;
+            grid-template-columns: 1.5fr 1.1fr 1.2fr 0.8fr 0.7fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .add-grid-bottom {
+            display: grid;
+            grid-template-columns: 1.4fr 1.6fr 0.9fr auto;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .add-product-panel input, .add-product-panel select,
+        .inventory-toolbar input, .inventory-toolbar select {
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 13px;
+            background: #fff;
+            width: 100%;
+        }
+
+        .img-input-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .img-preview-thumb {
+            width: 38px;
+            height: 38px;
+            object-fit: cover;
+            border-radius: 7px;
+            border: 1px solid #ccc;
+            flex-shrink: 0;
+            background: #eeeee6;
+        }
+
+        .inventory-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .inventory-filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .inventory-filters input {
+            min-width: 240px;
+            max-width: 340px;
+        }
+
+        .inventory-filters select {
+            width: auto;
+        }
+
+        .restock-low-btn {
+            border: 1px solid #30382d;
+            background: #faf9f5;
+            color: #30382d;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .restock-low-btn:hover {
+            background: #30382d;
+            color: #ffffff;
+        }
+
+        .stock-badge {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .stock-ok { background: #edf5ee; color: #2b5933; }
+        .stock-low { background: #fef6e7; color: #9a6700; }
+        .stock-out { background: #fdf0ed; color: #9b3b2e; }
+
+        .stock-stepper {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .step-btn {
+            width: 26px;
+            height: 26px;
+            border: 1px solid #ccc;
+            background: #faf9f5;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 14px;
+            line-height: 1;
+        }
+
+        .step-btn:hover {
+            background: #30382d;
+            color: #fff;
+            border-color: #30382d;
+        }
+
+        .stock-direct-input {
+            width: 52px;
+            padding: 4px 6px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            background: #fff;
+        }
+
+        @media (max-width: 900px) {
+            .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+            .charts-grid, .quick-links-grid { grid-template-columns: 1fr; }
+            .insight-strip { grid-template-columns: 1fr; }
+            .add-grid-top, .add-grid-bottom { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .dash-wrap { padding: 24px 16px 60px; }
+            .dash-top h1 { font-size: 28px; }
+            .panel-card { padding: 18px 14px; }
+            .inventory-filters input, .inventory-filters select { max-width: 100%; width: 100%; }
+            .chart-canvas-wrap { height: 230px; }
+            .chart-canvas-wrap.tall { height: 270px; }
+
+            .admin-nav {
+                padding: 6px;
+                gap: 6px;
+            }
+
+            .admin-nav-btn {
+                padding: 9px 13px;
+                font-size: 12px;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .metric-card {
+                padding: 16px;
+            }
+
+            .metric-card strong {
+                font-size: 22px;
+            }
+
+            table, thead, tbody, th, td, tr { display: block; width: 100%; }
+            thead { display: none; }
+
+            tbody tr {
+                border: 1px solid #e5e3da;
+                border-radius: 12px;
+                padding: 12px;
+                margin-bottom: 12px;
+                background: #faf9f5;
+            }
+
+            tbody td {
+                border-bottom: 1px solid #eeeee6;
+                padding: 9px 4px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                text-align: right;
+            }
+
+            .product-cell-info {
+                justify-content: flex-end;
+                text-align: right;
+            }
+
+            tbody td::before {
+                content: attr(data-label);
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.8px;
+                color: #77796d;
+                text-align: left;
+                flex-shrink: 0;
+            }
+
+            tbody td[colspan] {
+                justify-content: center;
+                text-align: center;
+            }
+
+            tbody td[colspan]::before {
+                display: none;
+            }
+
+            tbody td:last-child { border-bottom: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">FurniMetrics<span>.</span></a>
+            <ul class="nav-links" style="display:flex; align-items:center;">
+                <li><a href="index.html">Storefront</a></li>
+                <li><span id="adminBadge" style="font-size:12px; font-weight:700; background:#e5e3da; padding:6px 12px; border-radius:6px;">Admin</span></li>
+                <li><button type="button" onclick="logoutAdmin()" style="border:none; background:none; color:#9b6658; font-weight:600; font-size:13px;">Logout</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="dash-wrap">
+        <div class="dash-top">
+            <div>
+                <p class="small-title">MANAGEMENT CONSOLE</p>
+                <h1>Admin <em>Dashboard.</em></h1>
+                <span id="connectionStatus" class="mode-pill">Connecting...</span>
+            </div>
+        </div>
+
+        <!-- Separated Section Navigation -->
+        <nav class="admin-nav" aria-label="Admin dashboard sections">
+            <button type="button" class="admin-nav-btn active" data-section="overviewSection" onclick="switchAdminTab('overviewSection')">
+                Overview
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="analyticsSection" onclick="switchAdminTab('analyticsSection')">
+                Sales &amp; Product Analytics
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="ordersSection" onclick="switchAdminTab('ordersSection')">
+                Customer Orders <span class="nav-count-badge" id="navOrdersCount">0</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="inventorySection" onclick="switchAdminTab('inventorySection')">
+                Catalog &amp; Stock <span class="nav-count-badge" id="navProductsCount">0</span>
+            </button>
+        </nav>
+
+        <!-- =========================================================
+             TAB 1: OVERVIEW
+             ========================================================= -->
+        <section id="overviewSection" class="admin-section active">
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span>Total Revenue</span>
+                    <strong id="statRevenue">₱0</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Total Orders</span>
+                    <strong id="statOrders">0</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Pending Deliveries</span>
+                    <strong id="statPending">0</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Registered Customers</span>
+                    <strong id="statCustomers">0</strong>
+                </div>
+            </div>
+
+            <div class="quick-links-grid">
+                <button type="button" class="quick-link-card" onclick="switchAdminTab('analyticsSection')">
+                    <p class="small-title" style="margin-bottom:6px;">REPORTS</p>
+                    <h3>Sales &amp; Product Analytics →</h3>
+                    <p>View daily sales trends, room category share, and top-performing furniture comparisons.</p>
+                </button>
+
+                <button type="button" class="quick-link-card" onclick="switchAdminTab('ordersSection')">
+                    <p class="small-title" style="margin-bottom:6px;">FULFILLMENT</p>
+                    <h3>Manage Customer Orders →</h3>
+                    <p>Track incoming orders, check delivery cities, and update shipping statuses.</p>
+                </button>
+
+                <button type="button" class="quick-link-card" onclick="switchAdminTab('inventorySection')">
+                    <p class="small-title" style="margin-bottom:6px;">CATALOG</p>
+                    <h3>Catalog &amp; Stock Inventory →</h3>
+                    <p>Add new furniture to the storefront, adjust stock quantities, or remove items.</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 2: SALES & PRODUCT ANALYTICS
+             ========================================================= -->
+        <section id="analyticsSection" class="admin-section">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <div>
+                        <p class="small-title" style="margin-bottom:4px;">PERFORMANCE INTELLIGENCE</p>
+                        <h2>Sales Trends &amp; Product Comparison</h2>
+                    </div>
+
+                    <div class="analytics-controls">
+                        <div class="metric-toggle" role="group" aria-label="Analytics metric mode">
+                            <button type="button" class="active" data-metric="revenue" onclick="setAnalyticsMetric('revenue')">Revenue (₱)</button>
+                            <button type="button" class="metric-btn" data-metric="units" onclick="setAnalyticsMetric('units')">Units Sold</button>
+                        </div>
+
+                        <select id="analyticsRange" class="analytics-select" onchange="renderAnalytics()" aria-label="Select date range">
+                            <option value="all">All Time</option>
+                            <option value="30">Last 30 Days</option>
+                            <option value="7">Last 7 Days</option>
+                        </select>
+
+                        <select id="analyticsCategory" class="analytics-select" onchange="renderAnalytics()" aria-label="Filter product chart by room">
+                            <option value="all">All Room Categories</option>
+                            <option value="Living Room">Living Room</option>
+                            <option value="Dining & Kitchen">Dining &amp; Kitchen</option>
+                            <option value="Bedroom">Bedroom</option>
+                            <option value="Office">Office</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-box">
+                        <div class="chart-box-header">
+                            <h3>Sales Trend Over Time</h3>
+                            <small id="trendSubtitle">Daily performance (excl. cancelled)</small>
+                        </div>
+                        <div class="chart-canvas-wrap">
+                            <canvas id="salesTrendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-box">
+                        <div class="chart-box-header">
+                            <h3>Sales by Room Category</h3>
+                            <small>Click a slice to filter products</small>
+                        </div>
+                        <div class="chart-canvas-wrap">
+                            <canvas id="categoryShareChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-box">
+                    <div class="chart-box-header">
+                        <h3>Furniture Product Performance Comparison</h3>
+                        <small id="productCompareSubtitle">Top-performing pieces ranked by revenue</small>
+                    </div>
+                    <div class="chart-canvas-wrap tall">
+                        <canvas id="productCompareChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="insight-strip">
+                    <div class="insight-item">
+                        <span>Top Performing Product</span>
+                        <strong id="insightTopProduct">—</strong>
+                    </div>
+                    <div class="insight-item">
+                        <span>Leading Room Category</span>
+                        <strong id="insightTopCategory">—</strong>
+                    </div>
+                    <div class="insight-item">
+                        <span>Average Order Value</span>
+                        <strong id="insightAvgOrder">₱0</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 3: CUSTOMER ORDERS
+             ========================================================= -->
+        <section id="ordersSection" class="admin-section">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2>Customer Orders</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Payment</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminOrdersBody">
+                        <tr><td colspan="6" style="text-align:center; color:#777;">Loading orders...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 4: CATALOG & STOCK INVENTORY
+             ========================================================= -->
+        <section id="inventorySection" class="admin-section">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2>Catalog &amp; Stock Inventory</h2>
+                    <span id="inventorySummary" style="font-size:12px; color:#77796d; font-weight:600;"></span>
+                </div>
+
+                <form class="add-product-panel" onsubmit="addProduct(event)">
+                    <div class="add-grid-top">
+                        <input type="text" id="prodName" placeholder="Product Name (e.g. Oak Lounge Chair)" required>
+                        <select id="prodCategory">
+                            <option value="Living Room">Living Room</option>
+                            <option value="Dining & Kitchen">Dining &amp; Kitchen</option>
+                            <option value="Bedroom">Bedroom</option>
+                            <option value="Office">Office</option>
+                        </select>
+                        <input type="text" id="prodSubtitle" placeholder="Subtitle / Material (e.g. Solid oak · Linen)">
+                        <input type="number" id="prodPrice" placeholder="Price (₱)" min="1" required>
+                        <input type="number" id="prodStock" placeholder="Stock" value="10" min="0" required>
+                    </div>
+
+                    <div class="add-grid-bottom">
+                        <div class="img-input-group">
+                            <img id="prodImgPreview" src="furnipics/Why Humidity Matters.jpg" alt="Preview" class="img-preview-thumb" onerror="this.src='furnipics/Why Humidity Matters.jpg'">
+                            <input type="text" id="prodImage" list="localFurnipics" placeholder="Image URL or pick furnipics/..." oninput="updateNewProductPreview(this.value)">
+                            <datalist id="localFurnipics">
+                                <option value="furnipics/Walnut Slab Coffee Table.jpg">
+                                <option value="furnipics/Oval Walnut Coffee Table.jpg">
+                                <option value="furnipics/Zigzag Walnut Wall Shelf.jpg">
+                                <option value="furnipics/Walnut TV Wall Unit.jpg">
+                                <option value="furnipics/Yoona Round Wooden Dining Stool.jpg">
+                                <option value="furnipics/Extendable Walnut Dining Table.jpg">
+                                <option value="furnipics/Upholstered Dining Chair Set of 4.jpg">
+                                <option value="furnipics/Round Walnut Pedestal Dining Table.jpg">
+                                <option value="furnipics/Bouclé Counter Stool.jpg">
+                                <option value="furnipics/Upholstered Platform Bed.jpg">
+                                <option value="furnipics/Wooden Bedside Table with Drawer.jpg">
+                                <option value="furnipics/3-Door Wardrobe with Mirror.jpg">
+                                <option value="furnipics/5-Drawer Chest of Drawers.jpg">
+                                <option value="furnipics/Dressing Table with Stool.jpg">
+                                <option value="furnipics/End-of-Bed Storage Bench.jpg">
+                                <option value="furnipics/Height-Adjustable Standing Desk.jpg">
+                                <option value="furnipics/Ergonomic Mesh Office Chair.jpg">
+                                <option value="furnipics/5-Tier Open Bookshelf.jpg">
+                                <option value="furnipics/3-Drawer Mobile Filing Cabinet.jpg">
+                                <option value="furnipics/Oval Conference Table (8-seater).jpg">
+                                <option value="furnipics/Fabric Lounge Chair.jpg">
+                            </datalist>
+                        </div>
+                        <input type="text" id="prodDescription" placeholder="Storefront description (shown in product modal)">
+                        <select id="prodBadge">
+                            <option value="NEW">Badge: NEW</option>
+                            <option value="SALE">Badge: SALE</option>
+                            <option value="BEST SELLER">Badge: BEST SELLER</option>
+                            <option value="NONE">No Badge</option>
+                        </select>
+                        <button type="submit" class="btn" style="margin-top:0; padding:10px 18px; border-radius:8px; white-space:nowrap;">+ Add to Storefront</button>
+                    </div>
+                </form>
+
+                <div class="inventory-toolbar">
+                    <div class="inventory-filters">
+                        <input type="text" id="invSearch" placeholder="Search by product name or ID..." oninput="applyInventoryFilter()">
+                        <select id="invCategoryFilter" onchange="applyInventoryFilter()">
+                            <option value="all">All Room Categories</option>
+                            <option value="Living Room">Living Room</option>
+                            <option value="Dining & Kitchen">Dining &amp; Kitchen</option>
+                            <option value="Bedroom">Bedroom</option>
+                            <option value="Office">Office</option>
+                        </select>
+                        <select id="invStockFilter" onchange="applyInventoryFilter()">
+                            <option value="all">All Stock Levels</option>
+                            <option value="low">Low Stock (≤ 5)</option>
+                            <option value="out">Out of Stock (0)</option>
+                        </select>
+                    </div>
+                    <button type="button" class="restock-low-btn" onclick="restockLowItems()">+ Restock Low Items (+10)</button>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product</th>
+                            <th>Room Category</th>
+                            <th>Price</th>
+                            <th>Stock Level</th>
+                            <th>Adjust Stock</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminProductsBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let allProducts = [];
+        let allOrders = [];
+        let isServerOnline = false;
+        let analyticsMetric = "revenue";
+
+        let trendChartInstance = null;
+        let categoryChartInstance = null;
+        let productChartInstance = null;
+
+        // Complete 24-item storefront catalog with initial stock quantities
+        const FULL_STORE_INVENTORY = [
+            { id: "PRD-01", name: "Milo Lounge Sofa", category: "Living Room", subtitle: "Soft woven fabric", price: 18900, stock: 12, image: "furnipics/phillip-goldsberry-fZuleEfeA1Q-unsplash.jpg" },
+            { id: "PRD-02", name: "Harper Two-Seater", category: "Living Room", subtitle: "Textured upholstery · Light Grey", price: 18900, stock: 8, image: "furnipics/costa-live-wl8PoL2RKpM-unsplash.jpg" },
+            { id: "PRD-03", name: "Walnut Slab Coffee Table", category: "Living Room", subtitle: "Dark wood · Rectangular", price: 14999, stock: 15, image: "furnipics/Walnut Slab Coffee Table.jpg" },
+            { id: "PRD-04", name: "Oval Walnut Coffee Table", category: "Living Room", subtitle: "Solid walnut · Rounded top", price: 16999, stock: 9, image: "furnipics/Oval Walnut Coffee Table.jpg" },
+            { id: "PRD-05", name: "Zigzag Walnut Wall Shelf", category: "Living Room", subtitle: "Wall-mounted · 4 tiers", price: 7499, stock: 18, image: "furnipics/Zigzag Walnut Wall Shelf.jpg" },
+            { id: "PRD-06", name: "Walnut TV Wall Unit", category: "Living Room", subtitle: "Wall-mounted · Open shelves", price: 24999, stock: 6, image: "furnipics/Walnut TV Wall Unit.jpg" },
+            { id: "PRD-07", name: "Yoona Round Wooden Dining Stool", category: "Dining & Kitchen", subtitle: "Solid wood · Natural finish", price: 3200, stock: 24, image: "furnipics/Yoona Round Wooden Dining Stool.jpg" },
+            { id: "PRD-08", name: "Walden Dining Set", category: "Dining & Kitchen", subtitle: "Solid wood · Warm Teak", price: 30500, stock: 5, image: "furnipics/costa-live-h_BP6DlGOvo-unsplash.jpg" },
+            { id: "PRD-09", name: "Extendable Walnut Dining Table", category: "Dining & Kitchen", subtitle: "Seats 6–8 · Butterfly leaf", price: 34500, stock: 4, image: "furnipics/Extendable Walnut Dining Table.jpg" },
+            { id: "PRD-10", name: "Upholstered Dining Chair Set of 4", category: "Dining & Kitchen", subtitle: "Fabric seat · Solid wood legs", price: 22000, stock: 11, image: "furnipics/Upholstered Dining Chair Set of 4.jpg" },
+            { id: "PRD-11", name: "Round Walnut Pedestal Dining Table", category: "Dining & Kitchen", subtitle: "Seats 4 · 120 cm diameter", price: 26500, stock: 7, image: "furnipics/Round Walnut Pedestal Dining Table.jpg" },
+            { id: "PRD-12", name: "Bouclé Counter Stool", category: "Dining & Kitchen", subtitle: "Bouclé seat · Oak frame", price: 6500, stock: 16, image: "furnipics/Bouclé Counter Stool.jpg" },
+            { id: "PRD-13", name: "Upholstered Platform Bed (Queen)", category: "Bedroom", subtitle: "Queen size · Fabric headboard", price: 32000, stock: 7, image: "furnipics/Upholstered Platform Bed.jpg" },
+            { id: "PRD-14", name: "Wooden Bedside Table with Drawer", category: "Bedroom", subtitle: "1 drawer · Open cubby · Oak", price: 6500, stock: 14, image: "furnipics/Wooden Bedside Table with Drawer.jpg" },
+            { id: "PRD-15", name: "3-Door Wardrobe with Mirror", category: "Bedroom", subtitle: "Full-length mirror · Hanging rail", price: 38000, stock: 4, image: "furnipics/3-Door Wardrobe with Mirror.jpg" },
+            { id: "PRD-16", name: "5-Drawer Chest of Drawers", category: "Bedroom", subtitle: "5 deep drawers · Soft-close", price: 21500, stock: 8, image: "furnipics/5-Drawer Chest of Drawers.jpg" },
+            { id: "PRD-17", name: "Dressing Table with Stool", category: "Bedroom", subtitle: "Flip-up mirror · Padded stool", price: 18500, stock: 9, image: "furnipics/Dressing Table with Stool.jpg" },
+            { id: "PRD-18", name: "End-of-Bed Storage Bench", category: "Bedroom", subtitle: "Lift-top · Upholstered linen", price: 11500, stock: 13, image: "furnipics/End-of-Bed Storage Bench.jpg" },
+            { id: "PRD-19", name: "Height-Adjustable Standing Desk", category: "Office", subtitle: "Electric height adjust · 140 cm top", price: 24000, stock: 10, image: "furnipics/Height-Adjustable Standing Desk.jpg" },
+            { id: "PRD-20", name: "Ergonomic Mesh Office Chair", category: "Office", subtitle: "Breathable mesh · Lumbar support", price: 12500, stock: 15, image: "furnipics/Ergonomic Mesh Office Chair.jpg" },
+            { id: "PRD-21", name: "5-Tier Open Bookshelf", category: "Office", subtitle: "5 wide shelves · Oak & matte steel", price: 14000, stock: 11, image: "furnipics/5-Tier Open Bookshelf.jpg" },
+            { id: "PRD-22", name: "3-Drawer Mobile Filing Cabinet", category: "Office", subtitle: "Lockable · Caster wheels", price: 8500, stock: 19, image: "furnipics/3-Drawer Mobile Filing Cabinet.jpg" },
+            { id: "PRD-23", name: "Oval Conference Table (8-seater)", category: "Office", subtitle: "Seats 8 · Cable grommet · Walnut", price: 42000, stock: 3, image: "furnipics/Oval Conference Table (8-seater).jpg" },
+            { id: "PRD-24", name: "Fabric Lounge Chair", category: "Office", subtitle: "Bouclé fabric · Solid oak frame", price: 16500, stock: 9, image: "furnipics/Fabric Lounge Chair.jpg" }
+        ];
+
+        const PRODUCT_CATEGORY_MAP = Object.fromEntries(
+            FULL_STORE_INVENTORY.map(p => [p.name.toLowerCase(), p.category])
+        );
+
+        function escapeHtml(value) {
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        const currentUser = JSON.parse(localStorage.getItem("furni_current_user"));
+        if (!currentUser || currentUser.role !== "admin") {
+            window.location.href = "login.html";
+        } else {
+            document.getElementById("adminBadge").textContent = `Admin: ${currentUser.name}`;
+        }
+
+        function logoutAdmin() {
+            localStorage.removeItem("furni_current_user");
+            window.location.href = "login.html";
+        }
+
+        /* ================= TAB NAVIGATION SWITCHER ================= */
+        function switchAdminTab(sectionId) {
+            document.querySelectorAll(".admin-nav-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.section === sectionId);
+            });
+
+            document.querySelectorAll(".admin-section").forEach(sec => {
+                sec.classList.toggle("active", sec.id === sectionId);
+            });
+
+            if (sectionId === "analyticsSection") {
+                renderAnalytics();
+            }
+        }
+
+        function updateNewProductPreview(url) {
+            const preview = document.getElementById("prodImgPreview");
+            if (preview) {
+                preview.src = url.trim() || "furnipics/Why Humidity Matters.jpg";
+            }
+        }
+
+        function getOfflineProducts() {
+            const saved = JSON.parse(localStorage.getItem("furni_admin_products_offline"));
+            if (Array.isArray(saved) && saved.length > 0) return saved;
+            localStorage.setItem("furni_admin_products_offline", JSON.stringify(FULL_STORE_INVENTORY));
+            return [...FULL_STORE_INVENTORY];
+        }
+
+        function getAllOfflineOrders() {
+            const globalOrders = JSON.parse(localStorage.getItem("furni_all_orders_offline")) || [];
+            const legacyOrders = JSON.parse(localStorage.getItem("furni_orders")) || [];
+            const seen = new Set();
+            const merged = [];
+
+            [...globalOrders, ...legacyOrders].forEach(o => {
+                if (o && o.id && !seen.has(o.id)) {
+                    seen.add(o.id);
+                    merged.push(o);
+                }
+            });
+            return merged;
+        }
+
+        function resolveProductCategory(productName) {
+            const key = String(productName || "").trim().toLowerCase();
+            const catalogMatch = allProducts.find(p => p.name.trim().toLowerCase() === key);
+            if (catalogMatch && catalogMatch.category) return catalogMatch.category;
+            return PRODUCT_CATEGORY_MAP[key] || "Living Room";
+        }
+
+        async function loadDashboard() {
+            const statusPill = document.getElementById("connectionStatus");
+
+            try {
+                const [statsRes, ordersRes, productsRes] = await Promise.all([
+                    fetch("/api/admin/stats"),
+                    fetch("/api/orders"),
+                    fetch("/api/products")
+                ]);
+
+                if (!statsRes.ok || !ordersRes.ok || !productsRes.ok) {
+                    throw new Error("API returned error");
+                }
+
+                const stats = await statsRes.json();
+                const orders = await ordersRes.json();
+                let products = await productsRes.json();
+
+                isServerOnline = true;
+                if (statusPill) {
+                    statusPill.textContent = "● Live Server Connected";
+                    statusPill.style.background = "#edf5ee";
+                    statusPill.style.color = "#2b5933";
+                }
+
+                if (!Array.isArray(products) || products.length === 0) {
+                    for (const item of FULL_STORE_INVENTORY) {
+                        await fetch("/api/products", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify(item)
+                        });
+                    }
+                    const reloadRes = await fetch("/api/products");
+                    products = await reloadRes.json();
+                }
+
+                allOrders = Array.isArray(orders) ? orders : [];
+                allProducts = Array.isArray(products) ? products : [];
+
+                document.getElementById("statRevenue").textContent = "₱" + Number(stats.totalRevenue || 0).toLocaleString();
+                document.getElementById("statOrders").textContent = stats.totalOrders || 0;
+                document.getElementById("statPending").textContent = stats.pendingOrders || 0;
+                document.getElementById("statCustomers").textContent = stats.customerCount || 0;
+            } catch {
+                isServerOnline = false;
+                if (statusPill) {
+                    statusPill.textContent = "● Local Offline Mode (Start node server.js for live sync)";
+                    statusPill.style.background = "#fef6e7";
+                    statusPill.style.color = "#9a6700";
+                }
+
+                allOrders = getAllOfflineOrders();
+                allProducts = getOfflineProducts();
+
+                const localUsers = JSON.parse(localStorage.getItem("furni_users")) || [];
+                const rev = allOrders
+                    .filter(o => o.status !== "Cancelled")
+                    .reduce((s, o) => s + Number(o.total || 0), 0);
+
+                document.getElementById("statRevenue").textContent = "₱" + rev.toLocaleString();
+                document.getElementById("statOrders").textContent = allOrders.length;
+                document.getElementById("statPending").textContent = allOrders.filter(o => (o.status || "Pending") === "Pending").length;
+                document.getElementById("statCustomers").textContent = localUsers.filter(u => u.role === "user").length;
+            }
+
+            document.getElementById("navOrdersCount").textContent = allOrders.length;
+            document.getElementById("navProductsCount").textContent = allProducts.length;
+
+            renderOrders(allOrders);
+            renderAnalytics();
+            updateInventorySummary();
+            applyInventoryFilter();
+        }
+
+        /* ================= INTERACTIVE ANALYTICS CHARTS ================= */
+
+        function setAnalyticsMetric(metric) {
+            analyticsMetric = metric;
+            document.querySelectorAll(".metric-toggle button").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.metric === metric);
+            });
+            renderAnalytics();
+        }
+
+        function renderAnalytics() {
+            if (typeof Chart === "undefined") return;
+
+            const rangeVal = document.getElementById("analyticsRange")?.value || "all";
+            const selectedCat = document.getElementById("analyticsCategory")?.value || "all";
+            const now = Date.now();
+
+            const activeOrders = allOrders.filter(o => {
+                if ((o.status || "Pending") === "Cancelled") return false;
+                if (rangeVal === "all") return true;
+
+                const days = Number(rangeVal);
+                const ts = o.createdAt ? new Date(o.createdAt).getTime() : now;
+                if (Number.isNaN(ts)) return true;
+                return (now - ts) <= days * 24 * 60 * 60 * 1000;
+            });
+
+            const dailyMap = new Map();
+            activeOrders.forEach(order => {
+                const dateObj = order.createdAt ? new Date(order.createdAt) : new Date();
+                const dateKey = Number.isNaN(dateObj.getTime())
+                    ? "Recent"
+                    : dateObj.toLocaleDateString("en-PH", { month: "short", day: "numeric" });
+
+                const orderUnits = Array.isArray(order.items)
+                    ? order.items.reduce((sum, i) => sum + Number(i.quantity || 1), 0)
+                    : 0;
+                const orderRev = Number(order.total || 0);
+
+                const prev = dailyMap.get(dateKey) || { revenue: 0, units: 0, sortTs: dateObj.getTime() || 0 };
+                prev.revenue += orderRev;
+                prev.units += orderUnits;
+                dailyMap.set(dateKey, prev);
+            });
+
+            const sortedDays = Array.from(dailyMap.entries()).sort((a, b) => a[1].sortTs - b[1].sortTs);
+            const trendLabels = sortedDays.length > 0 ? sortedDays.map(d => d[0]) : ["No Sales Yet"];
+            const trendValues = sortedDays.length > 0
+                ? sortedDays.map(d => analyticsMetric === "revenue" ? d[1].revenue : d[1].units)
+                : [0];
+
+            const productPerf = new Map();
+            const categoryPerf = {
+                "Living Room": { revenue: 0, units: 0 },
+                "Dining & Kitchen": { revenue: 0, units: 0 },
+                "Bedroom": { revenue: 0, units: 0 },
+                "Office": { revenue: 0, units: 0 }
+            };
+
+            allProducts.forEach(p => {
+                productPerf.set(p.name, {
+                    name: p.name,
+                    category: p.category || resolveProductCategory(p.name),
+                    revenue: 0,
+                    units: 0
+                });
+            });
+
+            activeOrders.forEach(order => {
+                if (!Array.isArray(order.items)) return;
+                order.items.forEach(item => {
+                    const name = item.name || "Unknown Item";
+                    const qty = Number(item.quantity || 1);
+                    const rev = Number(item.price || 0) * qty;
+                    const cat = resolveProductCategory(name);
+
+                    if (!categoryPerf[cat]) categoryPerf[cat] = { revenue: 0, units: 0 };
+                    categoryPerf[cat].revenue += rev;
+                    categoryPerf[cat].units += qty;
+
+                    const existing = productPerf.get(name) || { name, category: cat, revenue: 0, units: 0 };
+                    existing.revenue += rev;
+                    existing.units += qty;
+                    productPerf.set(name, existing);
+                });
+            });
+
+            const catLabels = Object.keys(categoryPerf);
+            const catValues = catLabels.map(c => analyticsMetric === "revenue" ? categoryPerf[c].revenue : categoryPerf[c].units);
+
+            const rankedProducts = Array.from(productPerf.values())
+                .filter(p => selectedCat === "all" || p.category === selectedCat)
+                .sort((a, b) => analyticsMetric === "revenue" ? (b.revenue - a.revenue) : (b.units - a.units))
+                .slice(0, 10);
+
+            const prodLabels = rankedProducts.length > 0 ? rankedProducts.map(p => p.name) : ["No Products"];
+            const prodValues = rankedProducts.length > 0
+                ? rankedProducts.map(p => analyticsMetric === "revenue" ? p.revenue : p.units)
+                : [0];
+
+            const metricLabel = analyticsMetric === "revenue" ? "Revenue (₱)" : "Units Sold";
+            document.getElementById("trendSubtitle").textContent = `Daily ${metricLabel.toLowerCase()} (excl. cancelled)`;
+            document.getElementById("productCompareSubtitle").textContent =
+                `${selectedCat === "all" ? "Top pieces across all rooms" : selectedCat} ranked by ${metricLabel.toLowerCase()}`;
+
+            const topProd = rankedProducts[0];
+            document.getElementById("insightTopProduct").textContent = topProd && (topProd.revenue > 0 || topProd.units > 0)
+                ? `${topProd.name} (${analyticsMetric === "revenue" ? "₱" + topProd.revenue.toLocaleString() : topProd.units + " sold"})`
+                : "No orders yet";
+
+            const topCatEntry = catLabels
+                .map(c => ({ name: c, val: analyticsMetric === "revenue" ? categoryPerf[c].revenue : categoryPerf[c].units }))
+                .sort((a, b) => b.val - a.val)[0];
+            document.getElementById("insightTopCategory").textContent = topCatEntry && topCatEntry.val > 0
+                ? `${topCatEntry.name} (${analyticsMetric === "revenue" ? "₱" + topCatEntry.val.toLocaleString() : topCatEntry.val + " units"})`
+                : "—";
+
+            const avgOrder = activeOrders.length > 0
+                ? Math.round(activeOrders.reduce((s, o) => s + Number(o.total || 0), 0) / activeOrders.length)
+                : 0;
+            document.getElementById("insightAvgOrder").textContent = "₱" + avgOrder.toLocaleString();
+
+            drawSalesTrendChart(trendLabels, trendValues, metricLabel);
+            drawCategoryChart(catLabels, catValues, metricLabel);
+            drawProductCompareChart(prodLabels, prodValues, metricLabel);
+        }
+
+        function formatMetricValue(val) {
+            return analyticsMetric === "revenue" ? "₱" + Number(val).toLocaleString() : `${Number(val)} units`;
+        }
+
+        function drawSalesTrendChart(labels, values, metricLabel) {
+            const ctx = document.getElementById("salesTrendChart");
+            if (!ctx) return;
+            if (trendChartInstance) trendChartInstance.destroy();
+
+            trendChartInstance = new Chart(ctx, {
+                type: "line",
+                data: {
+                    labels,
+                    datasets: [{
+                        label: metricLabel,
+                        data: values,
+                        borderColor: "#30382d",
+                        backgroundColor: "rgba(48, 56, 45, 0.12)",
+                        borderWidth: 2.5,
+                        pointBackgroundColor: "#30382d",
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        fill: true,
+                        tension: 0.32
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => `${metricLabel}: ${formatMetricValue(context.parsed.y)}`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: "#eceae1" },
+                            ticks: {
+                                callback: (v) => analyticsMetric === "revenue" ? "₱" + Number(v).toLocaleString() : v
+                            }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        function drawCategoryChart(labels, values, metricLabel) {
+            const ctx = document.getElementById("categoryShareChart");
+            if (!ctx) return;
+            if (categoryChartInstance) categoryChartInstance.destroy();
+
+            categoryChartInstance = new Chart(ctx, {
+                type: "doughnut",
+                data: {
+                    labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: ["#30382d", "#92947c", "#9b6658", "#c8c4b4"],
+                        borderColor: "#faf9f5",
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: "62%",
+                    onClick: (_, elements) => {
+                        if (!elements.length) return;
+                        const clickedCategory = labels[elements[0].index];
+                        const catSelect = document.getElementById("analyticsCategory");
+                        if (catSelect) {
+                            catSelect.value = catSelect.value === clickedCategory ? "all" : clickedCategory;
+                            renderAnalytics();
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: "bottom",
+                            labels: { boxWidth: 12, font: { size: 11 } }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => `${context.label}: ${formatMetricValue(context.parsed)}`
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function drawProductCompareChart(labels, values, metricLabel) {
+            const ctx = document.getElementById("productCompareChart");
+            if (!ctx) return;
+            if (productChartInstance) productChartInstance.destroy();
+
+            productChartInstance = new Chart(ctx, {
+                type: "bar",
+                data: {
+                    labels,
+                    datasets: [{
+                        label: metricLabel,
+                        data: values,
+                        backgroundColor: values.map((_, idx) => idx === 0 ? "#30382d" : "#92947c"),
+                        borderRadius: 6,
+                        maxBarThickness: 28
+                    }]
+                },
+                options: {
+                    indexAxis: "y",
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => `${metricLabel}: ${formatMetricValue(context.parsed.x)}`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: { color: "#eceae1" },
+                            ticks: {
+                                callback: (v) => analyticsMetric === "revenue" ? "₱" + Number(v).toLocaleString() : v
+                            }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: { font: { size: 11 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        /* ================= INVENTORY & ORDERS MANAGEMENT ================= */
+
+        function updateInventorySummary() {
+            const totalUnits = allProducts.reduce((sum, p) => sum + Number(p.stock || 0), 0);
+            const lowCount = allProducts.filter(p => Number(p.stock || 0) <= 5).length;
+            const summaryEl = document.getElementById("inventorySummary");
+            if (summaryEl) {
+                summaryEl.textContent = `${allProducts.length} items · ${totalUnits} total units${lowCount > 0 ? ` · ${lowCount} low/out of stock` : ""}`;
+            }
+        }
+
+        function applyInventoryFilter() {
+            const query = (document.getElementById("invSearch")?.value || "").trim().toLowerCase();
+            const cat = (document.getElementById("invCategoryFilter")?.value || "all").trim().toLowerCase();
+            const stockLevel = document.getElementById("invStockFilter")?.value || "all";
+
+            const filtered = allProducts.filter(p => {
+                const name = String(p.name || "").toLowerCase();
+                const id = String(p.id || "").toLowerCase();
+                const prodCat = String(p.category || "").trim().toLowerCase();
+
+                const matchesSearch = !query || name.includes(query) || id.includes(query);
+                const matchesCat = cat === "all" || prodCat === cat;
+                const s = Number(p.stock ?? 0);
+                const matchesStock =
+                    stockLevel === "all" ||
+                    (stockLevel === "low" && s > 0 && s <= 5) ||
+                    (stockLevel === "out" && s === 0);
+
+                return matchesSearch && matchesCat && matchesStock;
+            });
+
+            renderProducts(filtered);
+        }
+
+        function renderOrders(orders) {
+            const tbody = document.getElementById("adminOrdersBody");
+            if (!orders || orders.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#777;">No orders placed yet. Orders placed in the storefront will appear here.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = orders.map(order => {
+                const itemsText = Array.isArray(order.items)
+                    ? order.items.map(i => `${escapeHtml(i.name)} (×${Number(i.quantity || 1)})`).join(", ")
+                    : "—";
+
+                return `
+                    <tr>
+                        <td data-label="Order ID"><strong>${escapeHtml(order.id)}</strong></td>
+                        <td data-label="Customer">
+                            <div>
+                                <strong>${escapeHtml(order.customerName)}</strong><br>
+                                <small style="color:#777;">${escapeHtml(order.city || "")} · ${escapeHtml(order.email)}</small>
+                            </div>
+                        </td>
+                        <td data-label="Items" style="max-width:240px;">${itemsText}</td>
+                        <td data-label="Payment">${escapeHtml(order.paymentMethod || "COD")}</td>
+                        <td data-label="Total"><strong>₱${Number(order.total || 0).toLocaleString()}</strong></td>
+                        <td data-label="Status">
+                            <select class="status-select" onchange="updateOrderStatus('${escapeHtml(order.id)}', this.value)">
+                                ${["Pending", "Processing", "Out for Delivery", "Delivered", "Cancelled"].map(st =>
+                                    `<option value="${st}" ${(order.status || "Pending") === st ? "selected" : ""}>${st}</option>`
+                                ).join("")}
+                            </select>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        async function updateOrderStatus(orderId, status) {
+            if (isServerOnline) {
+                await fetch(`/api/orders/${encodeURIComponent(orderId)}/status`, {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ status })
+                });
+            } else {
+                const localOrders = getAllOfflineOrders();
+                const target = localOrders.find(o => o.id === orderId);
+                if (target) {
+                    target.status = status;
+                    localStorage.setItem("furni_all_orders_offline", JSON.stringify(localOrders));
+                }
+            }
+            loadDashboard();
+        }
+
+        function renderProducts(products) {
+            const tbody = document.getElementById("adminProductsBody");
+            if (!products || products.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#777;">No matching products found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = products.map(p => {
+                const imgSrc = p.image || "furnipics/Why Humidity Matters.jpg";
+                const stock = Number(p.stock || 0);
+                let badgeClass = "stock-ok";
+                let badgeLabel = `${stock} in stock`;
+
+                if (stock === 0) {
+                    badgeClass = "stock-out";
+                    badgeLabel = "Out of stock";
+                } else if (stock <= 5) {
+                    badgeClass = "stock-low";
+                    badgeLabel = `Low (${stock} left)`;
+                }
+
+                return `
+                    <tr>
+                        <td data-label="ID">${escapeHtml(p.id)}</td>
+                        <td data-label="Product">
+                            <div class="product-cell-info">
+                                <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.name)}" onerror="this.src='furnipics/Why Humidity Matters.jpg'" style="width:42px; height:42px; object-fit:cover; border-radius:6px; border:1px solid #e5e3da; flex-shrink:0;">
+                                <div>
+                                    <strong>${escapeHtml(p.name)}</strong>
+                                    ${p.subtitle ? `<br><small style="color:#777;">${escapeHtml(p.subtitle)}</small>` : ""}
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Room Category">${escapeHtml(p.category)}</td>
+                        <td data-label="Price">₱${Number(p.price || 0).toLocaleString()}</td>
+                        <td data-label="Stock Level"><span class="stock-badge ${badgeClass}">${badgeLabel}</span></td>
+                        <td data-label="Adjust Stock">
+                            <div class="stock-stepper">
+                                <button type="button" class="step-btn" onclick="adjustStock('${escapeHtml(p.id)}', ${stock - 1})" title="Decrease stock">−</button>
+                                <input type="number" class="stock-direct-input" value="${stock}" min="0" aria-label="Stock quantity for ${escapeHtml(p.name)}" onchange="adjustStock('${escapeHtml(p.id)}', Number(this.value))">
+                                <button type="button" class="step-btn" onclick="adjustStock('${escapeHtml(p.id)}', ${stock + 1})" title="Increase stock">+</button>
+                            </div>
+                        </td>
+                        <td data-label="Action">
+                            <button type="button" onclick="deleteProduct('${escapeHtml(p.id)}')" style="border:none; background:none; color:#9b6658; font-weight:600;">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        async function adjustStock(id, newStock) {
+            const safeStock = Math.max(0, Math.floor(Number(newStock) || 0));
+
+            if (isServerOnline) {
+                await fetch(`/api/products/${encodeURIComponent(id)}`, {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ stock: safeStock })
+                });
+            } else {
+                const offlineProducts = getOfflineProducts();
+                const item = offlineProducts.find(p => p.id === id);
+                if (item) {
+                    item.stock = safeStock;
+                    localStorage.setItem("furni_admin_products_offline", JSON.stringify(offlineProducts));
+                }
+            }
+            loadDashboard();
+        }
+
+        async function restockLowItems() {
+            const lowItems = allProducts.filter(p => Number(p.stock || 0) <= 5);
+            if (lowItems.length === 0) return;
+
+            if (isServerOnline) {
+                await Promise.all(lowItems.map(p =>
+                    fetch(`/api/products/${encodeURIComponent(p.id)}`, {
+                        method: "PATCH",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ stock: Number(p.stock || 0) + 10 })
+                    })
+                ));
+            } else {
+                const offlineProducts = getOfflineProducts();
+                offlineProducts.forEach(p => {
+                    if (Number(p.stock || 0) <= 5) {
+                        p.stock = Number(p.stock || 0) + 10;
+                    }
+                });
+                localStorage.setItem("furni_admin_products_offline", JSON.stringify(offlineProducts));
+            }
+            loadDashboard();
+        }
+
+        async function addProduct(e) {
+            e.preventDefault();
+            const payload = {
+                name: document.getElementById("prodName").value.trim(),
+                category: document.getElementById("prodCategory").value,
+                subtitle: document.getElementById("prodSubtitle").value.trim(),
+                description: document.getElementById("prodDescription").value.trim(),
+                badge: document.getElementById("prodBadge").value,
+                price: Number(document.getElementById("prodPrice").value),
+                stock: Number(document.getElementById("prodStock").value),
+                image: document.getElementById("prodImage").value.trim() || "furnipics/Why Humidity Matters.jpg"
+            };
+
+            if (isServerOnline) {
+                const res = await fetch("/api/products", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) {
+                    e.target.reset();
+                    updateNewProductPreview("");
+                    loadDashboard();
+                }
+            } else {
+                const offlineProducts = getOfflineProducts();
+                offlineProducts.push({
+                    id: "PRD-" + Date.now().toString().slice(-4),
+                    ...payload
+                });
+                localStorage.setItem("furni_admin_products_offline", JSON.stringify(offlineProducts));
+                e.target.reset();
+                updateNewProductPreview("");
+                loadDashboard();
+            }
+        }
+
+        async function deleteProduct(id) {
+            if (isServerOnline) {
+                await fetch(`/api/products/${encodeURIComponent(id)}`, { method: "DELETE" });
+            } else {
+                const offlineProducts = getOfflineProducts().filter(p => p.id !== id);
+                localStorage.setItem("furni_admin_products_offline", JSON.stringify(offlineProducts));
+            }
+            loadDashboard();
+        }
+
+        document.addEventListener("DOMContentLoaded", loadDashboard);
+    </script>
+</body>
+
+</html>
+```[cite: 12]

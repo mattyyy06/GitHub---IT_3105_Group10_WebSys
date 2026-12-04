@@ -1,0 +1,12 @@
+{
+  "name": "furnimetrics",
+  "version": "1.0.0",
+  "description": "FurniMetrics E-Commerce Backend & Dashboards",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

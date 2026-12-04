@@ -1,0 +1,61 @@
+[
+  {
+    "id": "FM-944452",
+    "customerName": "Cyrill Arbloleda",
+    "email": "cyrill.arboleda33@gmail.com",
+    "phone": "09935914863",
+    "address": "Banoyo, San Luis Batangas",
+    "city": "Batangas City",
+    "zip": "4200",
+    "paymentMethod": "Cash on Delivery",
+    "items": [
+      {
+        "name": "Milo Lounge Sofa",
+        "price": 18900,
+        "quantity": 1
+      },
+      {
+        "name": "Walnut Slab Coffee Table",
+        "price": 14999,
+        "quantity": 1
+      }
+    ],
+    "subtotal": 33899,
+    "shipping": 500,
+    "total": 34399,
+    "status": "Out for Delivery",
+    "createdAt": "2026-12-04T05:42:24.452Z"
+  },
+  {
+    "id": "FM-784707",
+    "customerName": "Matt Ervin",
+    "email": "matty@gmail.com",
+    "phone": "09655315757",
+    "address": "Balite, San Luis, Batangas",
+    "city": "Batangas City",
+    "zip": "4200",
+    "paymentMethod": "GCash",
+    "items": [
+      {
+        "name": "Milo Lounge Sofa",
+        "price": 18900,
+        "quantity": 1
+      },
+      {
+        "name": "Walden Dining Set",
+        "price": 30500,
+        "quantity": 1
+      },
+      {
+        "name": "Bouclé Counter Stool",
+        "price": 6500,
+        "quantity": 1
+      }
+    ],
+    "subtotal": 55900,
+    "shipping": 500,
+    "total": 56400,
+    "status": "Delivered",
+    "createdAt": "2026-12-04T05:23:04.707Z"
+  }
+]
